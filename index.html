@@ -216,7 +216,7 @@
   const CONFIG = {
     formId: "",
     entries: { nom: "", classe: "", niveau: "", ordinateur: "" },
-    event: { quand: "Mercredi 23 décembre", heure: "", salle: "" }
+    event: { quand: "Mercredi 23 décembre", heure: "", salle: "Salle de digital" }
   };
 
   const $ = (id) => document.getElementById(id);
@@ -314,7 +314,7 @@
     $("formCard").hidden = true;
     $("done").hidden = false;
     $("doneTitle").textContent = "C'est noté, " + prenom + ".";
-    $("doneText").textContent = "Rendez-vous " + [CONFIG.event.quand.toLowerCase(), CONFIG.event.heure && "à " + CONFIG.event.heure, CONFIG.event.salle && "en " + CONFIG.event.salle].filter(Boolean).join(", ") + ". Pense à apporter :";
+    $("doneText").textContent = "Rendez-vous " + [CONFIG.event.quand.toLowerCase(), CONFIG.event.heure && "à " + CONFIG.event.heure, CONFIG.event.salle && CONFIG.event.salle.toLowerCase()].filter(Boolean).join(", ") + ". Pense à apporter :";
     $("doneTitle").focus();
   }
 
